@@ -36,35 +36,25 @@ The application uses a Streamlit frontend, FastAPI backend, FAISS vector databas
 
 ## Project Architecture
 
-```text
-                 User
-                   |
-                   v
-           Streamlit Frontend
-                   |
-                   v
-             FastAPI Backend
-                   |
-                   v
-             PDF Processing
-                   |
-                   v
-              Text Splitting
-                   |
-                   v
-          Hugging Face Embeddings
-                   |
-                   v
-             FAISS Vector Store
-                   |
-                   v
-          Relevant Context Retrieval
-                   |
-                   v
-             Ollama (Llama 3.2)
-                   |
-                   v
-             AI Generated Answer
+The following diagram illustrates the workflow of Papertrail AI PDF Chatbot.
+
+```mermaid
+flowchart TD
+    A["User"] --> B["Streamlit Frontend"]
+
+    B -->|"Upload PDF"| C["FastAPI Backend"]
+    C --> D["PyPDF Loader"]
+    D --> E["Text Splitter"]
+    E --> F["Hugging Face Embeddings"]
+    F --> G[("FAISS Vector Store")]
+
+    B -->|"Ask Question"| H["POST /api/chat"]
+    H --> I["Retriever (Top 4 Chunks)"]
+    G --> I
+    I --> J["RAG Prompt + Context"]
+    J --> K["Ollama - Llama 3.2:3b"]
+    K --> L["Context-Aware Answer"]
+    L --> B
 ```
 
 ## Project Structure
@@ -95,7 +85,7 @@ AI-PDF-CHATBOT/
 │   ├── uploads/
 │   └── vectorstore/
 │
-├── .env
+├── .gitignore
 ├── README.md
 └── requirements.txt
 ```
